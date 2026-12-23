@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JS Field Guide — a bilingual, interactive companion for learning JavaScript. 11 modules, 86 hands-on exercises, from your first console.log to confident debugging.">
+  <meta name="theme-color" content="#12231d">
+  <meta property="og:title" content="JS Field Guide — Learn JavaScript by doing">
+  <meta property="og:description" content="11 modules. 86 exercises. One clear path from your first console.log to confident debugging.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowingriverart.github.io/js-field-guide/">
+  <meta property="og:image" content="https://flowingriverart.github.io/js-field-guide/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>JavaScript 學習指南｜JS Field Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('js-field-guide:lang') === 'en') {
+        document.documentElement.dataset.lang = 'en';
+        document.documentElement.lang = 'en';
+      }
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="t-zh" lang="zh-Hant">跳至主要內容</span>
+    <span class="t-en" lang="en">Skip to main content</span>
+  </a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="JS Field Guide — home">
+        <span class="brand-mark" aria-hidden="true">{JS}</span>
+        <span class="brand-copy">
+          <strong>JS Field Guide</strong>
+          <small>
+            <span class="t-zh" lang="zh-Hant">從第一行程式到自信解題</span>
+            <span class="t-en" lang="en">From first log to confident coder</span>
+          </small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#roadmap"><span class="t-zh" lang="zh-Hant">學習路線</span><span class="t-en" lang="en">Roadmap</span></a>
+        <a href="#playground"><span class="t-zh" lang="zh-Hant">互動挑戰</span><span class="t-en" lang="en">Playground</span></a>
+        <a href="#toolkit"><span class="t-zh" lang="zh-Hant">學習工具箱</span><span class="t-en" lang="en">Toolkit</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 語言">
+          <button class="lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="true" aria-label="繁體中文">繁</button>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+        <a class="header-cta" href="#roadmap">
+          <span class="t-zh" lang="zh-Hant">開始學習</span><span class="t-en" lang="en">Start learning</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-wrap container" id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow-pill">
+              <span class="t-zh" lang="zh-Hant">互動學習指南 · 11 個單元 · 86 道練習</span>
+              <span class="t-en" lang="en">Interactive field guide · 11 modules · 86 exercises</span>
+            </p>
+            <h1 id="hero-title">
+              <span class="t-zh" lang="zh-Hant">從做中學 <span class="hl">JavaScript</span><span class="end-dot">。</span></span>
+              <span class="t-en" lang="en">Learn JavaScript <span class="hl">by doing.</span></span>
+            </h1>
+            <p class="hero-lead">
+              <span class="t-zh" lang="zh-Hant">十一站、八十六道練習。由第一個 <code>console.log</code> 到親手寫出驗證邏輯，把每個小觀念變成真正會用的工具。</span>
+              <span class="t-en" lang="en">Eleven focused modules. Eighty-six hands-on exercises. Start with your first <code>console.log</code> and finish by writing your own validation logic — one small win at a time.</span>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-hero-primary" href="#roadmap">
+                <span class="t-zh" lang="zh-Hant">探索學習路線</span><span class="t-en" lang="en">Explore the roadmap</span>
+                <span class="arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="btn btn-hero-ghost" href="https://tech-hub.vip/" target="_blank" rel="noopener noreferrer">
+                <span class="t-zh" lang="zh-Hant">前往課堂網站</span><span class="t-en" lang="en">Open the class hub</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="hero-note">
+              <span class="t-zh" lang="zh-Hant">免安裝 · 免登入 · 在瀏覽器立即開始</span>
+              <span class="t-en" lang="en">No install. No sign-in. Start right in your browser.</span>
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="code-window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="filename">welcome.js</span>
+                <button class="run-btn" id="hero-run" type="button">
+                  <span class="run-play" aria-hidden="true">▶</span>
+                  <span class="t-zh" lang="zh-Hant">執行</span><span class="t-en" lang="en">Run</span>
+                </button>
+              </div>
+              <pre class="code-block" aria-label="Example JavaScript: define a greet function and log greet('you')"><code><span class="code-line"><span class="tok-key">const</span> coder = <span class="tok-str">"you"</span>;</span><span class="code-line"> </span><span class="code-line"><span class="tok-key">function</span> <span class="tok-fn">greet</span>(name) {</span><span class="code-line">  <span class="tok-key">return</span> <span class="tok-str">`Hello, ${name}!`</span>;</span><span class="code-line">}</span><span class="code-line"> </span><span class="code-line"><span class="tok-fn">console</span>.log(<span class="tok-fn">greet</span>(coder));</span></code></pre>
+              <div class="console">
+                <div class="console-head"><span>CONSOLE</span><span class="console-status">ready</span></div>
+                <div class="console-out" id="hero-output" aria-live="polite">Hello, you!<span class="cursor" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <span class="sticker sticker-spark" aria-hidden="true">✦</span>
+            <span class="sticker sticker-pill" aria-hidden="true">&lt;hello, world /&gt;</span>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Course at a glance">
+          <div class="stat">
+            <strong>11</strong>
+            <span><span class="t-zh" lang="zh-Hant">個核心單元</span><span class="t-en" lang="en">core modules</span></span>
+          </div>
+          <div class="stat">
+            <strong>86</strong>
+            <span><span class="t-zh" lang="zh-Hant">道實作練習</span><span class="t-en" lang="en">hands-on exercises</span></span>
+          </div>
+          <div class="stat">
+            <strong>2</strong>
+            <span><span class="t-zh" lang="zh-Hant">種介面語言</span><span class="t-en" lang="en">interface languages</span></span>
+          </div>
+          <div class="stat">
+            <strong>0</strong>
+            <span><span class="t-zh" lang="zh-Hant">安裝設定，立即開始</span><span class="t-en" lang="en">setup required — just begin</span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section roadmap-section container" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap-head">
+        <div>
+          <p class="eyebrow"><span class="t-zh" lang="zh-Hant">學習路線</span><span class="t-en" lang="en">The roadmap</span></p>
+          <h2 class="section-title" id="roadmap-title">
+            <span class="t-zh" lang="zh-Hant">十一個單元，<br>一步步練出真功夫。</span>
+            <span class="t-en" lang="en">Eleven modules.<br>One clear path.</span>
+          </h2>
+          <p class="section-lead">
+            <span class="t-zh" lang="zh-Hant">由基礎語法到除錯思維，每一站都配合課堂練習。點擊「標記完成」記錄你的足跡，準備好就往下挑戰。</span>
+            <span class="t-en" lang="en">From core syntax to a debugger's mindset, every stop pairs with a classroom exercise. Mark a module when it clicks and keep your momentum going.</span>
+          </p>
+        </div>
+
+        <aside class="progress-panel" aria-label="Learning progress">
+          <div class="progress-top">
+            <span><span class="t-zh" lang="zh-Hant">我的學習進度</span><span class="t-en" lang="en">My progress</span></span>
+            <span id="progress-count" aria-live="polite">0 / 11</span>
+          </div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Modules completed" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-bottom">
+            <span><span class="t-zh" lang="zh-Hant">只儲存在此瀏覽器</span><span class="t-en" lang="en">Saved only in this browser</span></span>
+            <button class="reset-btn" id="reset-progress" type="button" disabled>
+              <span class="t-zh" lang="zh-Hant">重設</span><span class="t-en" lang="en">Reset</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="module-card" data-module="1" data-accent="lime">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">01</span>
+            <button class="done-toggle" type="button" data-done="1" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">JavaScript 初體驗</span><span class="t-en" lang="en">First steps with JavaScript</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">用 console.log 跟瀏覽器打招呼，再把結果放進頁面，看見程式碼真正生效。</span><span class="t-en" lang="en">Say hello with console.log, then place your result right on the page and watch your code come alive.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>console.log</li><li>innerHTML</li><li>document.write</li></ul>
+        </article>
+
+        <article class="module-card" data-module="2" data-accent="peach">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">02</span>
+            <button class="done-toggle" type="button" data-done="2" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">變數與資料型別</span><span class="t-en" lang="en">Variables &amp; data types</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">用 let 和 const 記住資料，認識數字、字串與布林值，學會用 typeof 檢查型別。</span><span class="t-en" lang="en">Store values with let and const, meet numbers, strings and booleans, and inspect them with typeof.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>let · const</li><li>typeof</li><li>arithmetic</li></ul>
+        </article>
+
+        <article class="module-card" data-module="3" data-accent="sky">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">03</span>
+            <button class="done-toggle" type="button" data-done="3" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">字串與數值技巧</span><span class="t-en" lang="en">Strings &amp; number skills</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">擷取、連接、格式化：把文字和數字整理成清楚好讀的輸出。</span><span class="t-en" lang="en">Slice, join and format text and numbers into clean, readable output.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>slice()</li><li>concat()</li><li>templates</li></ul>
+        </article>
+
+        <article class="module-card" data-module="4" data-accent="butter">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">04</span>
+            <button class="done-toggle" type="button" data-done="4" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">比較與邏輯運算</span><span class="t-en" lang="en">Comparisons &amp; logic</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">看穿型別轉換的小陷阱，用比較運算符和 &amp;&amp;、||、! 寫出正確判斷。</span><span class="t-en" lang="en">Spot type-coercion traps and combine comparisons with &amp;&amp;, || and ! to make reliable decisions.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>type coercion</li><li>=== · ==</li><li>&amp;&amp; · || · !</li></ul>
+        </article>
+
+        <article class="module-card" data-module="5" data-accent="lime">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">05</span>
+            <button class="done-toggle" type="button" data-done="5" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">條件判斷</span><span class="t-en" lang="en">Making decisions</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">從 if…else 到 switch，讓程式根據成績、折扣或會員身份走對分支。</span><span class="t-en" lang="en">From if…else to switch, guide your program through grades, discounts and member perks.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>if…else</li><li>else if</li><li>switch</li></ul>
+        </article>
+
+        <article class="module-card" data-module="6" data-accent="peach">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">06</span>
+            <button class="done-toggle" type="button" data-done="6" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">物件與陣列</span><span class="t-en" lang="en">Objects &amp; arrays</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">用鍵值對描述真實資料，再學會新增、修改、刪除和走訪陣列。</span><span class="t-en" lang="en">Model real information with key–value pairs, then add, update, remove and traverse array items.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>object CRUD</li><li>push() · pop()</li><li>splice()</li></ul>
+        </article>
+
+        <article class="module-card" data-module="7" data-accent="sky">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">07</span>
+            <button class="done-toggle" type="button" data-done="7" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">迴圈入門</span><span class="t-en" lang="en">Loops in action</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">用 while 和 do…while 重複任務，學會累加，並用 break、continue 控制節奏。</span><span class="t-en" lang="en">Repeat tasks with while and do…while, build sums, and steer the flow with break and continue.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>while</li><li>do…while</li><li>break · continue</li></ul>
+        </article>
+
+        <article class="module-card" data-module="8" data-accent="butter">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">08</span>
+            <button class="done-toggle" type="button" data-done="8" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">迴圈進階</span><span class="t-en" lang="en">Loop patterns</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">掌握 for 的不同變化、for…in 與 for…of，並在巢狀迴圈中精準跳脫。</span><span class="t-en" lang="en">Master for-loop variations, for…in and for…of, and exit nested loops with precision.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>for</li><li>for…in · for…of</li><li>nested loops</li></ul>
+        </article>
+
+        <article class="module-card" data-module="9" data-accent="lime">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">09</span>
+            <button class="done-toggle" type="button" data-done="9" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">Math、日期與排序</span><span class="t-en" lang="en">Math, dates &amp; sorting</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">取整、隨機、日期操作，還有排序與 join：把常用工具收進百寶袋。</span><span class="t-en" lang="en">Rounding, randomness, dates, sort and join — tuck the everyday utilities into your toolkit.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>Math</li><li>Date</li><li>sort() · join()</li></ul>
+        </article>
+
+        <article class="module-card" data-module="10" data-accent="peach">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">10</span>
+            <button class="done-toggle" type="button" data-done="10" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">函數與遞迴</span><span class="t-en" lang="en">Functions &amp; recursion</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">把邏輯包成可重用的函數，認識參數、回傳值、this，甚至用遞迴倒數。</span><span class="t-en" lang="en">Package logic into reusable functions with parameters, return values, this and a touch of recursion.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>parameters</li><li>return</li><li>this · recursion</li></ul>
+        </article>
+
+        <article class="module-card" data-module="11" data-accent="sky">
+          <div class="card-top">
+            <span class="module-number" aria-hidden="true">11</span>
+            <button class="done-toggle" type="button" data-done="11" aria-pressed="false">
+              <span class="done-icon" aria-hidden="true"></span>
+              <span class="when-todo"><span class="t-zh" lang="zh-Hant">標記完成</span><span class="t-en" lang="en">Mark done</span></span>
+              <span class="when-done"><span class="t-zh" lang="zh-Hant">已完成</span><span class="t-en" lang="en">Done</span></span>
+            </button>
+          </div>
+          <h3><span class="t-zh" lang="zh-Hant">故障排除</span><span class="t-en" lang="en">Debugging &amp; resilience</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">讀懂錯誤、修正變數名稱，用 try…catch、throw 和 finally 寫出更可靠的程式。</span><span class="t-en" lang="en">Read errors clearly, fix broken names, and write sturdier code with try…catch, throw and finally.</span></p>
+          <ul class="tag-list" aria-label="Topics"><li>ReferenceError</li><li>try…catch</li><li>throw · finally</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="playground-section container" id="playground" aria-labelledby="playground-title">
+      <div class="playground-shell">
+        <div class="playground-grid">
+          <div class="playground-intro">
+            <p class="eyebrow"><span class="t-zh" lang="zh-Hant">互動挑戰</span><span class="t-en" lang="en">The playground</span></p>
+            <h2 class="section-title" id="playground-title">
+              <span class="t-zh" lang="zh-Hant">先預測，<br>再驗證。</span>
+              <span class="t-en" lang="en">Predict it.<br>Then prove it.</span>
+            </h2>
+            <p class="section-lead">
+              <span class="t-zh" lang="zh-Hant">真正的高手不是猜對，而是知道「為甚麼」。先在心裏說出答案，再點選最合適的結果，看看你的理解有多準。</span>
+              <span class="t-en" lang="en">Great coders don't just guess — they know why. Say the answer in your head, choose the value you expect, then check your reasoning.</span>
+            </p>
+            <div class="quiz-meta">
+              <span class="quiz-position" id="quiz-position">第 1 / 5 題</span>
+              <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+            </div>
+            <p class="playground-note">
+              <span class="t-zh" lang="zh-Hant">沒有計時器，也沒有壓力。答錯會看到解釋，再試一次就好。</span>
+              <span class="t-en" lang="en">No timer. No pressure. A wrong answer simply unlocks the explanation.</span>
+            </p>
+          </div>
+
+          <div class="quiz-card" aria-label="JavaScript output prediction quiz">
+            <noscript>
+              <p class="noscript-note">Enable JavaScript to play the interactive quiz. 請啟用 JavaScript 以參加互動挑戰。</p>
+            </noscript>
+            <div class="quiz-body" id="quiz-body">
+              <p class="quiz-prompt" id="quiz-prompt">a + b 的結果是什麼？</p>
+              <pre class="quiz-code"><code id="quiz-code"></code></pre>
+              <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-prompt"></div>
+              <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden></div>
+              <div class="quiz-actions">
+                <button class="quiz-next" id="quiz-next" type="button" hidden>下一題 →</button>
+              </div>
+            </div>
+            <div class="quiz-result" id="quiz-result" hidden>
+              <div class="result-badge" id="result-badge"><span class="result-value" id="result-value"></span></div>
+              <h3 id="result-title"></h3>
+              <p id="result-text"></p>
+              <button class="quiz-retry" id="quiz-retry" type="button">再挑戰一次</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section toolkit-section container" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="toolkit-head">
+        <p class="eyebrow"><span class="t-zh" lang="zh-Hant">學習工具箱</span><span class="t-en" lang="en">Your toolkit</span></p>
+        <h2 class="section-title" id="toolkit-title">
+          <span class="t-zh" lang="zh-Hant">像除錯器一樣思考。</span>
+          <span class="t-en" lang="en">Think like a debugger.</span>
+        </h2>
+        <p class="section-lead">
+          <span class="t-zh" lang="zh-Hant">寫程式不等於背語法。帶走這三個習慣，遇上陌生題目也能一步一步拆解。</span>
+          <span class="t-en" lang="en">Coding isn't about memorising syntax. Carry these three habits and you can break down any unfamiliar problem.</span>
+        </p>
+      </div>
+
+      <div class="toolkit-grid">
+        <article class="tool-card" data-step="01">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.4-6.3 9.5-6.3S21.5 12 21.5 12s-3.4 6.3-9.5 6.3S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          </div>
+          <p class="tool-kicker"><span class="t-zh" lang="zh-Hant">習慣一</span><span class="t-en" lang="en">Habit one</span></p>
+          <h3><span class="t-zh" lang="zh-Hant">先預測，再執行</span><span class="t-en" lang="en">Predict before you run</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">看到一段程式，先在心裏講出預期結果。當實際輸出和想像不同，那個落差就是最好的學習線索。</span><span class="t-en" lang="en">Before pressing Run, say what you expect. When the real output differs from your prediction, that gap is your best clue.</span></p>
+        </article>
+
+        <article class="tool-card" data-step="02">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6.2"/><path d="m10 13.6 1.2-4 1.2 2.8 2.6 1.2-4 1.2Z"/></svg>
+          </div>
+          <p class="tool-kicker"><span class="t-zh" lang="zh-Hant">習慣二</span><span class="t-en" lang="en">Habit two</span></p>
+          <h3><span class="t-zh" lang="zh-Hant">讀懂錯誤訊息</span><span class="t-en" lang="en">Read the clue, not the fear</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">錯誤不是判死刑，而是座標。先看錯誤名稱，再看行號，找出第一個出錯的位置，通常就能對症下藥。</span><span class="t-en" lang="en">An error isn't a verdict — it's a coordinate. Read the error type, find the line number, and trace the first thing that went wrong.</span></p>
+        </article>
+
+        <article class="tool-card" data-step="03">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9h8M8 12h5"/></svg>
+          </div>
+          <p class="tool-kicker"><span class="t-zh" lang="zh-Hant">習慣三</span><span class="t-en" lang="en">Habit three</span></p>
+          <h3><span class="t-zh" lang="zh-Hant">用自己的話說一遍</span><span class="t-en" lang="en">Explain it back</span></h3>
+          <p><span class="t-zh" lang="zh-Hant">如果能把一段程式解釋給同學聽，你就真的明白了。試着用「它先做甚麼、再做甚麼」來說明流程。</span><span class="t-en" lang="en">If you can explain a snippet to a classmate, you truly understand it. Narrate the flow: what happens first, then what happens next?</span></p>
+        </article>
+      </div>
+
+      <div class="mantra">
+        <span class="mantra-label"><span class="t-zh" lang="zh-Hant">卡住時問自己</span><span class="t-en" lang="en">When you're stuck, ask</span></span>
+        <ul class="mantra-list">
+          <li><span class="t-zh" lang="zh-Hant">我預期會發生甚麼？</span><span class="t-en" lang="en">What did I expect?</span></li>
+          <li><span class="t-zh" lang="zh-Hant">實際發生了甚麼？</span><span class="t-en" lang="en">What actually happened?</span></li>
+          <li><span class="t-zh" lang="zh-Hant">最小的測試是甚麼？</span><span class="t-en" lang="en">What's the smallest test?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-section container" aria-labelledby="cta-title">
+      <div class="cta-band">
+        <div class="cta-copy">
+          <span class="cta-kicker">console.log("your next step");</span>
+          <h2 id="cta-title">
+            <span class="t-zh" lang="zh-Hant">準備好寫下一行程式了嗎？</span>
+            <span class="t-en" lang="en">Ready to write your next line?</span>
+          </h2>
+          <p>
+            <span class="t-zh" lang="zh-Hant">回到課堂網站，打開今天的練習，把剛才學到的觀念親手試一次。記得：先預測，再執行。</span>
+            <span class="t-en" lang="en">Head back to the class hub, open today's exercise and try each idea with your own hands. Remember: predict first, then run.</span>
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-dark" href="https://tech-hub.vip/" target="_blank" rel="noopener noreferrer">
+            <span class="t-zh" lang="zh-Hant">前往課堂網站</span><span class="t-en" lang="en">Open the class hub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-outline" href="#roadmap">
+            <span class="t-zh" lang="zh-Hant">重看學習路線</span><span class="t-en" lang="en">Back to the roadmap</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">{JS}</span>
+        <div>
+          <div>JS Field Guide</div>
+          <p class="footer-note"><span class="t-zh" lang="zh-Hant">為好奇的學習者而做 · 以原生 HTML、CSS 和 JavaScript 打造</span><span class="t-en" lang="en">Made for curious learners · Built with vanilla HTML, CSS and JavaScript</span></p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://tech-hub.vip/" target="_blank" rel="noopener noreferrer"><span class="t-zh" lang="zh-Hant">課堂網站 ↗</span><span class="t-en" lang="en">Class hub ↗</span></a>
+        <a href="https://github.com/flowingriverart/js-field-guide" target="_blank" rel="noopener noreferrer"><span class="t-zh" lang="zh-Hant">原始碼 ↗</span><span class="t-en" lang="en">Source ↗</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
